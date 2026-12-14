@@ -22,9 +22,9 @@ LIGHT_SVG_PATH = ROOT / "light_mode.svg"
 GH_USER = os.environ.get("GH_USER", "amanannn")
 CODING_START = datetime.date(2025, 8, 1)
 
-LINE_WIDTH = 68
-COL_WIDTH = 32
-COL_GAP = 4  # 32 + 4 + 32 = 68
+LINE_WIDTH = 57
+COL_WIDTH = 27
+COL_GAP = 3  # 27 + 3 + 27 = 57
 
 FONT_FAMILY = (
     "'JetBrains Mono', 'JetBrainsMono Nerd Font Mono', 'Fira Code', "
@@ -321,16 +321,16 @@ def render_ascii_lines(x: int, y_start: float, dy: float, lines: list[list[list[
 
 def build_svg(mode: str, ascii_data: dict, stats: dict) -> str:
     t = THEMES[mode]
-    width = 1140
-    height = 556
+    width = 920
+    height = 492
 
-    x_ascii = 24
-    y_ascii_start = 24.0
-    ascii_dy = 8.0
+    x_ascii = 12
+    y_ascii_start = 16.0
+    ascii_dy = 7.1
 
-    x_info = 496
-    y_info = 36.0
-    row_dy = 23.5
+    x_info = 414
+    y_info = 28.0
+    row_dy = 21.8
 
     uptime_str = format_uptime(CODING_START)
     ascii_block = render_ascii_lines(x_ascii, y_ascii_start, ascii_dy, ascii_data["lines"])
@@ -364,7 +364,7 @@ def build_svg(mode: str, ascii_data: dict, stats: dict) -> str:
         rows_svg.append("    " + render_kv_row(x_info, y_info, k, v, t))
         y_info += row_dy
 
-    y_info += 16.0
+    y_info += 12.0
     rows_svg.append("    " + render_section(x_info, y_info, "Contact", t))
     y_info += row_dy
     for k, v in (
@@ -374,7 +374,7 @@ def build_svg(mode: str, ascii_data: dict, stats: dict) -> str:
         rows_svg.append("    " + render_kv_row(x_info, y_info, k, v, t))
         y_info += row_dy
 
-    y_info += 16.0
+    y_info += 12.0
     rows_svg.append("    " + render_section(x_info, y_info, "GitHub Stats", t))
     y_info += row_dy
 
@@ -387,7 +387,7 @@ def build_svg(mode: str, ascii_data: dict, stats: dict) -> str:
         rows_svg.append("    " + render_stat_pair(x_info, y_info, k1, v1, k2, v2, t))
         y_info += row_dy
 
-    y_swatch = y_info + 10.0
+    y_swatch = y_info + 8.0
     swatches_svg = []
     for i, color in enumerate(t["swatches"]):
         sx = x_info + i * 32
@@ -402,13 +402,13 @@ def build_svg(mode: str, ascii_data: dict, stats: dict) -> str:
   <style>
     .mono {{
       font-family: {FONT_FAMILY};
-      font-size: 14.5px;
+      font-size: 14.4px;
       font-variant-ligatures: none;
       font-feature-settings: "liga" 0, "calt" 0;
     }}
     .ascii {{
       font-family: {FONT_FAMILY};
-      font-size: 7.2px;
+      font-size: 6.4px;
       font-weight: 600;
       font-variant-ligatures: none;
       font-feature-settings: "liga" 0, "calt" 0;
