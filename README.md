@@ -1,7 +1,9 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./dark_mode.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./light_mode.svg">
-    <img alt="amanannn's GitHub Profile" src="./dark_mode.svg">
-  </picture>
+  <a href="https://github.com/amanannn/amanannn">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amanannn/amanannn/main/dark_mode.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/amanannn/amanannn/main/light_mode.svg">
+      <img alt="amanannn's GitHub Profile" src="https://raw.githubusercontent.com/amanannn/amanannn/main/dark_mode.svg">
+    </picture>
+  </a>
 </div>
