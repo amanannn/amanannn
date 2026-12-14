@@ -321,15 +321,15 @@ def render_ascii_lines(x: int, y_start: float, dy: float, lines: list[list[list[
 
 def build_svg(mode: str, ascii_data: dict, stats: dict) -> str:
     t = THEMES[mode]
-    width = 1180
-    height = 620
+    width = 1140
+    height = 556
 
-    x_ascii = 52
-    y_ascii_start = 74.0
+    x_ascii = 24
+    y_ascii_start = 24.0
     ascii_dy = 8.0
 
-    x_info = 532
-    y_info = 84.0
+    x_info = 496
+    y_info = 36.0
     row_dy = 23.5
 
     uptime_str = format_uptime(CODING_START)
@@ -398,12 +398,6 @@ def build_svg(mode: str, ascii_data: dict, stats: dict) -> str:
     info_block = "\n".join(rows_svg)
     swatch_block = "\n".join(swatches_svg)
 
-    outer_rect = (
-        f'  <rect x="0" y="0" width="{width}" height="{height}" fill="{t["outer_bg"]}"/>\n'
-        if t["outer_bg"]
-        else ""
-    )
-
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <style>
     .mono {{
@@ -419,20 +413,7 @@ def build_svg(mode: str, ascii_data: dict, stats: dict) -> str:
       font-variant-ligatures: none;
       font-feature-settings: "liga" 0, "calt" 0;
     }}
-    .chrome {{
-      font-family: {FONT_FAMILY};
-      font-size: 12.5px;
-      fill: {t["title_bar"]};
-    }}
   </style>
-
-  <!-- Terminal Window Frame -->
-{outer_rect}  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <circle cx="28" cy="24" r="6" fill="#f7768e"/>
-  <circle cx="48" cy="24" r="6" fill="#e0af68"/>
-  <circle cx="68" cy="24" r="6" fill="#9ece6a"/>
-  <text x="{width / 2:.0f}" y="29" text-anchor="middle" class="chrome">fastfetch — {esc(GH_USER)}@github</text>
-  <line x1="1" y1="45" x2="{width - 1}" y2="45" stroke="{t["border"]}" stroke-width="1" opacity="0.65"/>
 
   <!-- Left High-Res Colored ASCII Portrait -->
   <g class="ascii">
