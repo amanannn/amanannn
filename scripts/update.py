@@ -21,6 +21,11 @@ LIGHT_SVG_PATH = ROOT / "light_mode.svg"
 
 GH_USER = os.environ.get("GH_USER", "amanannn")
 CODING_START = datetime.date(2025, 8, 1)
+CN_TZ = datetime.timezone(datetime.timedelta(hours=8))
+
+
+def today_cn() -> datetime.date:
+    return datetime.datetime.now(CN_TZ).date()
 
 LINE_WIDTH = 57
 COL_WIDTH = 27
@@ -132,7 +137,7 @@ def graphql_query(token: str, user: str) -> dict | None:
         return None
 
     created_year = int(u["createdAt"][:4])
-    current_year = datetime.date.today().year
+    current_year = today_cn().year
     year_blocks = "\n".join(
         f'        y{yr}: contributionsCollection(from: "{yr}-01-01T00:00:00Z", to: "{yr}-12-31T23:59:59Z") {{\n'
         f"          restrictedContributionsCount\n"
@@ -236,7 +241,7 @@ def calendar_diff(start: datetime.date, end: datetime.date) -> tuple[int, int, i
 
 
 def format_uptime(start: datetime.date) -> str:
-    y, m, d = calendar_diff(start, datetime.date.today())
+    y, m, d = calendar_diff(start, today_cn())
     return f"Coding since {start.strftime('%b %Y')} ({y}y {m}m {d}d)"
 
 
@@ -440,7 +445,7 @@ def main() -> None:
 
     DARK_SVG_PATH.write_text(build_svg("dark", dark_ascii, stats), encoding="utf-8")
     LIGHT_SVG_PATH.write_text(build_svg("light", light_ascii, stats), encoding="utf-8")
-    print(f"Updated SVGs for {GH_USER}: {stats}")
+    print(f"Updated SVGs for {GH_USER}: {stats} | Uptime: {format_uptime(CODING_START)}")
 
 
 if __name__ == "__main__":
